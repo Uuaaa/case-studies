@@ -1,0 +1,4 @@
+/build/
+/runs/
+/vendor/getfem-5.5/
+.DS_Store

@@ -1,0 +1,7 @@
+512 384 5
+12 9 0.12
+1
+(1+0.3*cos(6.283185307179586*X(1)/lenx))*Grad_u(1)*Grad_Test_u(1)+0.4*Grad_u(2)*Grad_Test_u(2)+0.2*u*Test_u+0.06*Grad_u(3)*Grad_Test_u(3)
+(1+cos(6.283185307179586*X(1)/lenx))*Test_u
+head_increment
+5
