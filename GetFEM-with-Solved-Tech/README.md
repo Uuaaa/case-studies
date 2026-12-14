@@ -1,6 +1,6 @@
 # PanguLU 接入 GetFEM
 
-GetFEM 5.5 在三维六面体网格上装配有限元方程。适配器将双精度实矩阵和单个右端项交给 PanguLU 26.50（CUDA 12.9），以 ND-L0 重排和通用 LU 求解。解写回 GetFEM 的变量 `u`，可在 ParaView 中查看完整的三维场。
+GetFEM 5.5 在三维六面体网格上装配有限元方程。适配器将双精度实矩阵和单个右端项交给 PanguLU（CUDA 12.9），以 ND-L0 重排和通用 LU 求解。解写回 GetFEM 的变量 `u`，可在 ParaView 中查看完整的三维场。
 
 ## 三个案例
 
@@ -16,7 +16,7 @@ GetFEM 5.5 在三维六面体网格上装配有限元方程。适配器将双精
 
 ## 构建
 
-在 Linux 上准备 C++17、带 OpenMP 的编译器、可用的 GetFEM 5.5 安装、CUDA 12.9 运行库及已单独授权的 PanguLU 26.50 SDK。GetFEM 安装使用的 BLAS、SuperLU 等依赖应能被编译器和动态链接器找到。若依赖不在默认路径，可通过 `LIBRARY_PATH`（构建时）和 `LD_LIBRARY_PATH`（运行时）补充目录。保留 SDK 安装说明要求的授权配置。
+在 Linux 上准备 C++17、带 OpenMP 的编译器、可用的 GetFEM 5.5 安装、CUDA 12.9 运行库及已单独授权的 PanguLU SDK。GetFEM 安装使用的 BLAS、SuperLU 等依赖应能被编译器和动态链接器找到。若依赖不在默认路径，可通过 `LIBRARY_PATH`（构建时）和 `LD_LIBRARY_PATH`（运行时）补充目录。保留 SDK 安装说明要求的授权配置。
 
 ```bash
 export GETFEM_CONFIG=/opt/getfem/bin/getfem-config
