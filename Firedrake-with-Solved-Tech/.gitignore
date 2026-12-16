@@ -1,0 +1,10 @@
+/work/
+/runs/
+__pycache__/
+*.pyc
+*.so
+*.o
+*.npz
+*.csr
+*.pvd
+*.vtu

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "heated2d_1024_rebuilt",
+    "name": "二维热传导",
+    "grid": [
+      1024,
+      1024
+    ],
+    "small_grid": [
+      32,
+      32
+    ],
+    "element": "Q1",
+    "n": 1050625,
+    "nnz": 9410585,
+    "origin": "reconstructed; backward Euler dt=0.01; diffusivity 1; zero boundary; off-center Gaussian initial field"
+  },
+  {
+    "id": "heterogeneous3d_64_rebuilt",
+    "name": "三维非均质扩散",
+    "grid": [
+      64,
+      64,
+      64
+    ],
+    "small_grid": [
+      16,
+      16,
+      16
+    ],
+    "element": "Q1",
+    "n": 274625,
+    "nnz": 6563781,
+    "origin": "reconstructed; alternating 8x8x8 material blocks with coefficients 1 and 10000; source 1; zero boundary"
+  },
+  {
+    "id": "poisson2d_p2_512",
+    "name": "二维二次元泊松",
+    "grid": [
+      512,
+      512
+    ],
+    "small_grid": [
+      16,
+      16
+    ],
+    "element": "P2",
+    "n": 1050625,
+    "nnz": 12053501,
+    "origin": "adapted from upstream/demos/matrix_free/poisson.py.rst; left boundary u=2; solve w=u-2"
+  },
+  {
+    "id": "poisson3d_stretched",
+    "name": "三维拉伸网格泊松",
+    "grid": [
+      192,
+      192,
+      32
+    ],
+    "small_grid": [
+      24,
+      24,
+      4
+    ],
+    "element": "Q1",
+    "n": 1229217,
+    "nnz": 29768037,
+    "origin": "adapted from upstream/demos/fast_diagonalisation/fast_diagonalisation_poisson.py.rst; Q1, zero boundary, seeded discrete random RHS; aspect ratio 6"
+  }
+]
