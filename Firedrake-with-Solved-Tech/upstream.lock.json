@@ -7,6 +7,7 @@
   "bundled_upstream_files": {
     "licenses/Firedrake-LICENSE.txt": "a2526626c53358d1ccf66e2cc967f794bad2eaa1dd173842649fbb7edcfd3a18",
     "upstream/poisson.py.rst": "57ba54fad53f670508100807ffc68f6757301566639fb13be60488ae49e42971",
-    "upstream/fast_diagonalisation_poisson.py.rst": "42ab89e6df89b6f9f9eec631978ea74dc51ccd62b8f4991f6ef4d8e7b8948659"
+    "upstream/fast_diagonalisation_poisson.py.rst": "42ab89e6df89b6f9f9eec631978ea74dc51ccd62b8f4991f6ef4d8e7b8948659",
+    "upstream/geometric_multigrid.py.rst": "e4b7d801eefddd56466d066ee5a062f9357fe1f1f46092c2b318b1384418e708"
   }
 }

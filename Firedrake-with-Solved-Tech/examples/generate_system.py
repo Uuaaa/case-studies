@@ -1,4 +1,4 @@
-"""Firedrake 2026.10.0 assembly for the three published cases.
+"""Firedrake 2026.10.0 assembly for the four published cases.
 SPDX-License-Identifier: LGPL-3.0-or-later
 See upstream.lock.json and LICENSE-NOTICE.md for model provenance.
 """
@@ -13,7 +13,7 @@ CASES = {c['id']: c for c in json.loads((ROOT/'examples/cases.json').read_text(e
 
 def build_system(case, small=False):
     import firedrake as fd
-    from firedrake import grad, inner, dx, sin, pi
+    from firedrake import grad, inner, dx, sin, cos, pi
     if importlib.metadata.version('firedrake') != '2026.10.0':
         raise RuntimeError('Use the locked Firedrake 2026.10.0 environment')
     if fd.COMM_WORLD.size != 1:
@@ -27,6 +27,11 @@ def build_system(case, small=False):
         mass,k = 1.,0.01
         source = fd.exp(-100*((x-0.35)**2+(y-0.55)**2))
         bcids = ['on_boundary','top','bottom']
+    elif case == 'poisson2d_p1_3072':
+        mesh = fd.UnitSquareMesh(*grid)
+        x,y = fd.SpatialCoordinate(mesh)
+        source = -0.5*pi*pi*(4*cos(pi*x)-5*cos(pi*x*0.5)+2)*sin(pi*y)
+        bcids = [1,2,3,4]
     elif case.startswith('poisson2d'):
         mesh = fd.UnitSquareMesh(*grid)
         degree = 2
@@ -43,7 +48,7 @@ def build_system(case, small=False):
     if mass: a += mass*u*v*dx
     bcs = [fd.DirichletBC(V,0,i) for i in bcids]
     A = fd.assemble(a,bcs=bcs,mat_type='aij')
-    B = fd.assemble(fd.Function(V).interpolate(source)*v*dx)
+    B = fd.assemble((source if case == 'poisson2d_p1_3072' else fd.Function(V).interpolate(source))*v*dx)
     with B.dat.vec_ro as bv: b = bv.array_r.copy()
     if case.startswith('poisson3d'):
         b = np.random.default_rng(20261214).uniform(-1,1,len(b))
@@ -68,7 +73,11 @@ def main():
     args = p.parse_args()
     import sys
     sys.argv[:] = sys.argv[:1]  # Application arguments are not PETSc options.
-    mesh,V,A,B,M,b = build_system(args.case,args.small)
+    if args.case == 'poisson2d_p1_3072':
+        from p1_strip import build_p1_strip
+        M,b = build_p1_strip(args.small)
+    else:
+        mesh,V,A,B,M,b = build_system(args.case,args.small)
     args.output.mkdir(parents=True,exist_ok=True)
     target = args.output/(args.case+'.npz')
     if target.exists(): raise FileExistsError(target)

@@ -48,5 +48,22 @@
     "n": 1229217,
     "nnz": 29768037,
     "origin": "adapted from upstream/demos/fast_diagonalisation/fast_diagonalisation_poisson.py.rst; Q1, zero boundary, seeded discrete random RHS; aspect ratio 6"
+  },
+  {
+    "id": "poisson2d_p1_3072",
+    "name": "二维一次元泊松",
+    "grid": [
+      3072,
+      3072
+    ],
+    "small_grid": [
+      96,
+      96
+    ],
+    "element": "P1",
+    "n": 9443329,
+    "nnz": 47155209,
+    "reference_repetitions": 1,
+    "origin": "adapted from upstream/geometric_multigrid.py.rst; original Poisson forcing; zero boundary; strip assembly in lexicographic node ordering"
   }
 ]

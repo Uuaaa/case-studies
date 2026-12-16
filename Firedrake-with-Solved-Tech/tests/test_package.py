@@ -26,4 +26,10 @@ class PackageChecks(unittest.TestCase):
         pair[1]['true_residual']=1e-9;pair[1]['pid']=1
         with self.assertRaises(ValueError):verify.aggregate(pair,['a'],['cpu'])
     def test_frozen_reference_statistics(self):verify.verify_reference()
+    def test_single_run_is_explicit_and_has_no_second_measurement(self):
+        record=dict(case='p1',backend='cpu',run=1,pid=9001,setup_ms=1.,solve_ms=2.,iters=3,reported=1e-9,true_residual=1e-9)
+        with self.assertRaises(ValueError):verify.aggregate([record],['p1'],['cpu'])
+        result=verify.aggregate([record],['p1'],['cpu'],repetitions=1)[0]
+        self.assertEqual(result['total_ms'],3.)
+        self.assertEqual((result['total2'],result['it2']),('',''))
 if __name__=='__main__':unittest.main()

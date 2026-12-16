@@ -25,7 +25,7 @@ with LinglongAMGSolver(A) as solver:
     info=dict(case=args.case,mesh_mode='target' if args.target else 'small',true_residual=residual,
               iterations=solver.iterations,setup_ms=solver.setup_ms,solve_ms=solver.solve_ms)
 # Recover the original variable only after checking the translated linear system.
-if args.case.startswith('poisson2d'):
+if args.case == 'poisson2d_p2_512':
     with u.dat.vec_wo as uv: uv.array[:]+=2
 fd.VTKFile(str(args.output/'solution.pvd')).write(u)
 (args.output/'status.json').write_text(json.dumps(info,indent=2)+'\n')
