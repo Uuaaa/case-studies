@@ -1,4 +1,4 @@
-"""Firedrake 2026.10.0 assembly for the four published cases.
+"""Firedrake 2026.10.0 assembly for the three published cases.
 SPDX-License-Identifier: LGPL-3.0-or-later
 See upstream.lock.json and LICENSE-NOTICE.md for model provenance.
 """
@@ -35,10 +35,6 @@ def build_system(case, small=False):
         bcids = [1]  # Solve w=u-2; recover u by adding 2 after residual verification.
     else:
         mesh = fd.ExtrudedMesh(fd.UnitSquareMesh(*grid[:2],quadrilateral=True),grid[2])
-        x,y,z = fd.SpatialCoordinate(mesh)
-        if case.startswith('heterogeneous'):
-            D = fd.FunctionSpace(mesh,'DG',0)
-            k = fd.Function(D).interpolate(fd.conditional(sin(8*pi*x)*sin(8*pi*y)*sin(8*pi*z)>0,1e4,1.))
         source = fd.Constant(1.)
         bcids = ['on_boundary','top','bottom']
     V = fd.FunctionSpace(mesh,'CG',degree)

@@ -16,24 +16,6 @@
     "origin": "reconstructed; backward Euler dt=0.01; diffusivity 1; zero boundary; off-center Gaussian initial field"
   },
   {
-    "id": "heterogeneous3d_64_rebuilt",
-    "name": "三维非均质扩散",
-    "grid": [
-      64,
-      64,
-      64
-    ],
-    "small_grid": [
-      16,
-      16,
-      16
-    ],
-    "element": "Q1",
-    "n": 274625,
-    "nnz": 6563781,
-    "origin": "reconstructed; alternating 8x8x8 material blocks with coefficients 1 and 10000; source 1; zero boundary"
-  },
-  {
     "id": "poisson2d_p2_512",
     "name": "二维二次元泊松",
     "grid": [

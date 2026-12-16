@@ -57,7 +57,7 @@ def verify_reference():
         for key,value in actual.items():
             if isinstance(value,(int,float)) and not math.isclose(value,float(old[key]),rel_tol=1e-12,abs_tol=1e-12):
                 raise ValueError(f'Reference mismatch: {actual["case"]}/{actual["backend"]}/{key}')
-    print('Verified 24 reference processes and all 12 two-run summaries')
+    print(f'Verified {len(records)} reference processes and all {len(summary)} two-run summaries')
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
