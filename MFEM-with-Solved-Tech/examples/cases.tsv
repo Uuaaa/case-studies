@@ -1,0 +1,6 @@
+case	name	arguments
+ex1p	三维单位立方体泊松	-m examples/ex1p/inline-hex.mesh -o 1 -no-vis
+ex7p	单位球面屏蔽泊松	-r 6 -o 1 -no-vis
+ex27p	双孔板混合边界拉普拉斯	-rs 3 -rp 5 -o 1 -no-vis
+ex29p	斜切圆柱面各向异性扩散	-rs 3 -rp 6 -o 1 -no-vis
+ex39p	罗盘形分区变系数扩散	-m examples/ex39p/compass.msh -o 1 -no-vis
